@@ -2,6 +2,8 @@
 
 Single-file demo — หน้า "AI Code & Termux Dashboard" (`index.html`) รวมสคริปต์ติดตั้ง MiMoCode v0.1.18 บน Termux (aarch64) ไว้ในไฟล์เดียว (`setup.sh`) โดยไม่ต้อง build อะไรเพิ่ม
 
+**🔗 Live Demo:** https://as-ok99.github.io/mimo-v/
+
 ---
 
 ## 1) ติดตั้งแบบ one-liner (Termux / aarch64)
