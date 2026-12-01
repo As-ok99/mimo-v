@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MiMoCode UI/UX Lab — AI Code & Termux Dashboard (Single-file demo)">
-<title>MiMoCode UI/UX Lab · AI Code & Termux Dashboard</title>
+<meta name="description" content="MiMoCode UI/UX Lab — Single-file AI Code & Termux Dashboard">
 
 <!-- Tailwind CSS via CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -44,22 +43,12 @@
     --glow:        rgba(0, 255, 65, .20);
     --glow2:       rgba(34, 197, 94, .20);
   }
-
   * { font-family: 'Prompt', sans-serif; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    transition: background .5s ease, color .5s ease;
-  }
-  /* Ambient radial glow behind content */
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(1100px 560px at 85% -10%, var(--glow), transparent 60%),
+  body { background: var(--bg); color: var(--text); transition: background .5s ease, color .5s ease; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(1100px 560px at 85% -10%, var(--glow), transparent 60%),
       radial-gradient(900px 520px at -5% 110%, var(--glow2), transparent 55%);
-    transition: background .5s ease;
-  }
+    transition: background .5s ease; }
   .app { position: relative; z-index: 1; }
 
   .mono { font-family: 'JetBrains Mono', monospace; }
@@ -147,9 +136,9 @@
   ::-webkit-scrollbar-track { background: transparent; }
 </style>
 </head>
-
 <body class="min-h-screen antialiased">
-  <div class="app max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+<div class="app max-w-7xl mx-auto px-4 sm:px-6 py-6">
 
     <!-- ===================== HEADER ===================== -->
     <header class="flex items-center justify-between gap-4 flex-wrap mb-6 fade-up">
@@ -166,26 +155,30 @@
         <span id="themeIcon">🌙</span>
         <span id="themeLabel">Matrix Green</span>
       </button>
-      <a href="setup.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-medium">Setup</a>
+      <nav class="flex items-center gap-2">
+        <a href="pages/setup.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-medium">Setup</a>
+        <a href="pages/agent.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-medium">Agent</a>
+        <a href="pages/skills.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-medium">Skills</a>
+      </nav>
     </header>
 
     <!-- ===================== GALLERY / TOPICS ===================== -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 fade-up" style="animation-delay:.05s">
-      <a href="setup.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
+      <a href="pages/setup.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent2)] flex items-center justify-center mb-3 text-white text-xl">
           ⚙️
         </div>
         <h3 class="text-lg font-bold mb-1">Setup</h3>
         <p class="text-muted text-sm line-clamp-2">One-liner install + simulation</p>
       </a>
-      <a href="agent.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
+      <a href="pages/agent.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center mb-3 text-white text-xl">
           🤖
         </div>
         <h3 class="text-lg font-bold mb-1">Agent</h3>
         <p class="text-muted text-sm line-clamp-2">MiMoCode agents</p>
       </a>
-      <a href="skills.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
+      <a href="pages/skills.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
         <div class="w-12 h-12 rounded-xl from-green-600 to-green-800 flex items-center justify-center mb-3 text-white text-xl">
           📚
         </div>
@@ -296,7 +289,7 @@
 
     <!-- ===================== FOOTER ===================== -->
     <footer class="mt-6 text-center text-muted text-xs fade-up" style="animation-delay:.2s">
-      Built with <span class="text-accent">MiMoCode</span> · <span class="text-accent2">SensenNova</span> · Tailwind CDN · Single file, no build step
+      Built with <span class="text-accent">MiMoCode</span> · <span class="text-accent2">Sensenova</span> · Tailwind CDN · Single file, no build step
     </footer>
   </div>
 
@@ -390,7 +383,7 @@
     await typeLine('npm run build', { prompt: true, speed: 24 });
     await typeLine('▸ Compiling TypeScript…',        { cls: 'text-muted', speed: 8 }); await sleep(160);
     await typeLine('▸ Bundling Tailwind + JS…',      { cls: 'text-muted', speed: 8 }); await sleep(160);
-    await typeLine('▸ Optimizing images…',           { cls: 'text-muted', speed: 8 }); await sleep(160);
+    await typeLine('▸ Optimizing images…',           { cls: 'text-muted', speed: 8 }); await sleep(200);
     await typeLine('▸ Generating service worker…',   { cls: 'text-muted', speed: 8 }); await sleep(200);
     await typeLine('✔ Build successful in 1.24s', { cls: 'text-accent2', speed: 8 });
     await typeLine('  dist/index.html   12.4 KB', { speed: 6 });
@@ -435,7 +428,7 @@
     taskList.innerHTML = '';
     tasks.forEach(t => {
       const row = document.createElement('div');
-      row.className = 'task-row flex items-center gap-3 px-3 py-2 rounded-lg border border-transparent ' + (t.done ? 'task-done' : '');
+      row.className = 'task-row flex items-center gap-3 px-3 py-2 rounded-lg border-transparent ' + (t.done ? 'task-done' : '');
       row.dataset.id = t.id;
 
       const check = document.createElement('button');

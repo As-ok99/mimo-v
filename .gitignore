@@ -1,0 +1,19 @@
+# Tailwind cache
+/.cache/
+
+# Dependencies
+/node_modules/
+
+# Build output
+/dist/
+
+# Environment variables
+.env
+
+# Sensitive data
+*.key
+*.pem
+
+# OS temporary files
+.DS_Store
+Thumbs.db

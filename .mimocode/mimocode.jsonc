@@ -1,0 +1,20 @@
+{
+  "name": "mimo-v",
+  "version": "0.1.18",
+  "providers": {
+    "openai": {
+      "apiKey": "",
+      "model": "gpt-4o-mini"
+    },
+    "anthropic": {
+      "apiKey": "",
+      "model": "claude-3-haiku-20240307"
+    }
+  },
+  "defaultModel": "gpt-4o-mini",
+  "theme": "dark",
+  "ui": {
+    "font": "Prompt",
+    "monoFont": "JetBrains Mono"
+  }
+}

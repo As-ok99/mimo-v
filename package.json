@@ -1,0 +1,17 @@
+{
+  "name": "mimo-v",
+  "version": "0.1.18",
+  "description": "MiMoCode UI/UX Lab — single-file AI Code & Termux Dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Running development server...'",
+    "build": "echo 'Build not needed — single-file HTML with Tailwind CDN'",
+    "test": "echo 'Tests not configured for single-file demo'"
+  },
+  "dependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}

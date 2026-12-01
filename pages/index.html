@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MiMoCode UI/UX Lab — AI Code & Termux Dashboard (Single-file demo)">
+<title>MiMoCode UI/UX Lab · AI Code & Termux Dashboard</title>
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts: Prompt (Thai) + JetBrains Mono (Terminal) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== Theme tokens (CSS Variables) ===== */
+  :root, [data-theme="dark"] {
+    --bg:          #0F172A;
+    --bg-deep:     #0B1120;
+    --card:        #1E293B;
+    --card-hover:  #24324A;
+    --border:      #334155;
+    --text:        #E2E8F0;
+    --muted:       #94A3B8;
+    --accent:      #F59E0B;   /* orange-gold */
+    --accent2:     #10B981;   /* emerald    */
+    --term-bg:     #0B1220;
+    --glow:        rgba(245, 158, 11, .22);
+    --glow2:       rgba(16, 185, 129, .22);
+  }
+  [data-theme="matrix"] {
+    --bg:          #050A05;
+    --bg-deep:     #030603;
+    --card:        #081408;
+    --card-hover:  #0C200C;
+    --border:      #14532D;
+    --text:        #D1FAE5;
+    --muted:       #4ADE80;
+    --accent:      #00FF41;
+    --accent2:     #22C55E;
+    --term-bg:     #020503;
+    --glow:        rgba(0, 255, 65, .20);
+    --glow2:       rgba(34, 197, 94, .20);
+  }
+
+  * { font-family: 'Prompt', sans-serif; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background .5s ease, color .5s ease;
+  }
+  /* Ambient radial glow behind content */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(1100px 560px at 85% -10%, var(--glow), transparent 60%),
+      radial-gradient(900px 520px at -5% 110%, var(--glow2), transparent 55%);
+    transition: background .5s ease;
+  }
+  .app { position: relative; z-index: 1; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ===== Cards ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: transform .25s ease, box-shadow .25s ease,
+                border-color .25s ease, background .4s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 32px -12px var(--glow), 0 4px 12px rgba(0,0,0,.4);
+  }
+
+  .text-accent  { color: var(--accent); }
+  .text-accent2 { color: var(--accent2); }
+  .text-muted   { color: var(--muted); }
+
+  /* ===== Buttons ===== */
+  .btn-accent {
+    background: var(--accent); color: #0B1120; font-weight: 600;
+    transition: all .2s ease;
+  }
+  .btn-accent:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px -4px var(--glow);
+  }
+  .btn-accent:active { transform: translateY(0) scale(.97); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--text);
+    transition: all .2s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent); color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px -6px var(--glow);
+  }
+  .btn-ghost:active { transform: scale(.97); }
+
+  /* ===== Terminal ===== */
+  .term-box { background: var(--term-bg); border: 1px solid var(--border); }
+  .term-line { white-space: pre-wrap; word-break: break-word; }
+  .term-cursor {
+    display: inline-block; width: 8px; height: 1.05em;
+    background: var(--accent); vertical-align: text-bottom;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ===== Stat bars ===== */
+  .bar-track { background: var(--border); border-radius: 9999px; }
+  .bar-fill {
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 9999px; transition: width .6s ease;
+  }
+
+  /* ===== Task list ===== */
+  .task-check {
+    width: 18px; height: 18px; border-radius: 6px; flex: none;
+    border: 2px solid var(--border); display: inline-flex;
+    align-items: center; justify-content: center; transition: all .2s ease;
+  }
+  .task-row { transition: background .2s ease, border-color .2s ease; }
+  .task-row:hover { background: var(--card-hover); }
+  .task-done .task-check { background: var(--accent2); border-color: var(--accent2); color: #04120A; }
+  .task-done .task-text { text-decoration: line-through; opacity: .5; }
+
+  .pill { border: 1px solid var(--border); }
+  .badge-live { background: rgba(16, 185, 129, .14); }
+
+  /* ===== Misc / micro-interactions ===== */
+  .glow-text { text-shadow: 0 0 24px var(--glow); }
+  .pulse-dot { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fadeUp .45s ease both; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+
+<body class="min-h-screen antialiased">
+  <div class="app max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="flex items-center justify-between gap-4 flex-wrap mb-6 fade-up">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-xl font-bold btn-accent shadow-lg">⌘</div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            MiMoCode <span class="text-accent glow-text">UI/UX</span> Lab
+          </h1>
+          <p class="text-muted text-sm">AI Code &amp; Termux Dashboard · Single-file demo</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="btn-ghost rounded-xl px-4 py-2 text-sm font-medium flex items-center gap-2">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Matrix Green</span>
+      </button>
+      <a href="setup.html" class="btn-ghost rounded-xl px-4 py-2 text-sm font-medium">Setup</a>
+    </header>
+
+    <!-- ===================== GALLERY / TOPICS ===================== -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 fade-up" style="animation-delay:.05s">
+      <a href="setup.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent2)] flex items-center justify-center mb-3 text-white text-xl">
+          ⚙️
+        </div>
+        <h3 class="text-lg font-bold mb-1">Setup</h3>
+        <p class="text-muted text-sm line-clamp-2">One-liner install + simulation</p>
+      </a>
+      <a href="agent.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center mb-3 text-white text-xl">
+          🤖
+        </div>
+        <h3 class="text-lg font-bold mb-1">Agent</h3>
+        <p class="text-muted text-sm line-clamp-2">MiMoCode agents</p>
+      </a>
+      <a href="skills.html" class="group card p-6 flex flex-col items-center text-center transition-all duration-300 hover:transform hover:-translate-y-2">
+        <div class="w-12 h-12 rounded-xl from-green-600 to-green-800 flex items-center justify-center mb-3 text-white text-xl">
+          📚
+        </div>
+        <h3 class="text-lg font-bold mb-1">Skills</h3>
+        <p class="text-muted text-sm line-clamp-2">Built-in skill catalog</p>
+      </a>
+    </section>
+
+    <!-- ===================== STAT CARDS ===================== -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 fade-up" style="animation-delay:.05s">
+      <!-- CPU Load -->
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-muted text-sm">CPU Load</span>
+          <span class="text-xs mono px-2 py-0.5 pill rounded-full badge-live text-accent2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-current pulse-dot"></span>LIVE
+          </span>
+        </div>
+        <div class="flex items-end gap-2 mb-3">
+          <span id="cpuVal" class="text-3xl font-bold mono">42%</span>
+          <span class="text-muted text-xs mb-1">/ 4 cores</span>
+        </div>
+        <div class="bar-track h-2 overflow-hidden">
+          <div id="cpuBar" class="bar-fill h-full" style="width:42%"></div>
+        </div>
+      </div>
+
+      <!-- Memory Usage -->
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-muted text-sm">Memory Usage</span>
+          <span class="text-xs mono px-2 py-0.5 pill rounded-full text-accent">RAM</span>
+        </div>
+        <div class="flex items-end gap-2 mb-3">
+          <span id="memVal" class="text-3xl font-bold mono">6.2<span class="text-base text-muted"> GB</span></span>
+          <span class="text-muted text-xs mb-1">/ 8 GB</span>
+        </div>
+        <div class="bar-track h-2 overflow-hidden">
+          <div id="memBar" class="bar-fill h-full" style="width:78%"></div>
+        </div>
+      </div>
+
+      <!-- Active Model -->
+      <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-muted text-sm">Active Model</span>
+          <span class="text-xs mono px-2 py-0.5 pill rounded-full text-accent2">LLM</span>
+        </div>
+        <div class="text-2xl font-bold mono mb-3">SensenNova<span class="text-accent2">-v6.8</span></div>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="w-2 h-2 rounded-full bg-current text-accent2 pulse-dot"></span>
+          <span class="text-accent2">Online</span>
+          <span class="text-muted">· context 128K</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MAIN BENTO ROW ===================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+      <!-- ============ TERMINAL BOX ============ -->
+      <div class="card lg:col-span-7 p-0 overflow-hidden flex flex-col fade-up" style="animation-delay:.1s">
+        <!-- Terminal header -->
+        <div class="flex items-center justify-between px-5 py-3 border-b" style="border-color:var(--border)">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-green-400/80"></span>
+            <span class="ml-3 text-muted text-xs mono">termux ~ $</span>
+          </div>
+          <span class="text-muted text-xs mono hidden sm:inline">bash · 80×24</span>
+        </div>
+
+        <!-- Terminal controls -->
+        <div class="flex items-center gap-2 flex-wrap px-5 pt-4">
+          <button data-cmd="check" class="btn-accent rounded-lg px-3 py-1.5 text-sm">▶ Check System</button>
+          <button data-cmd="build" class="btn-ghost rounded-lg px-3 py-1.5 text-sm">⚙ Run Build</button>
+          <button data-cmd="clear" class="btn-ghost rounded-lg px-3 py-1.5 text-sm">✕ Clear</button>
+          <span class="ml-auto text-muted text-xs mono hidden md:inline">typewriter.js</span>
+        </div>
+
+        <!-- Terminal body -->
+        <div id="termBody" class="term-box m-4 mt-3 p-4 h-72 overflow-y-auto rounded-xl text-sm leading-relaxed">
+          <div class="term-line text-accent">MiMoCode Lab v1.0 — Single-file demo</div>
+          <div class="term-line text-muted">Ready. Press a button above or use the prompt below.</div>
+          <div class="term-line text-muted">Try: <span class="text-accent">Check System</span> · <span class="text-accent">Run Build</span> · <span class="text-accent">Clear</span></div>
+          <div id="termCursor" class="term-line text-accent2 mt-1">user@mimo:~$ <span class="term-cursor"></span></div>
+        </div>
+      </div>
+
+      <!-- ============ TASK LIST ============ -->
+      <div class="card lg:col-span-5 p-5 flex flex-col fade-up" style="animation-delay:.15s">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-bold text-lg">Task List <span class="text-accent">✦</span></h2>
+          <span id="taskCount" class="text-muted text-sm mono">2/4 done</span>
+        </div>
+
+        <div id="taskList" class="space-y-2 mb-4 flex-1 overflow-y-auto" style="max-height:280px"></div>
+
+        <div class="flex items-center gap-2 pt-3 border-t" style="border-color:var(--border)">
+          <input id="taskInput" type="text" placeholder="เพิ่มงานใหม่ แล้วกด Enter…"
+                 class="flex-1 bg-transparent border rounded-xl px-3 py-2 text-sm outline-none focus:border-[var(--accent)] transition-colors"
+                 style="border-color:var(--border); color:var(--text)">
+          <button id="addTaskBtn" class="btn-accent rounded-xl px-4 py-2 text-sm">+ Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="mt-6 text-center text-muted text-xs fade-up" style="animation-delay:.2s">
+      Built with <span class="text-accent">MiMoCode</span> · <span class="text-accent2">SensenNova</span> · Tailwind CDN · Single file, no build step
+    </footer>
+  </div>
+
+<script>
+  /* =====================================================
+     THEME TOGGLE — Dark / Matrix Green
+  ===================================================== */
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    themeIcon.textContent = isDark ? '🌙' : '🌿';
+    themeLabel.textContent = isDark ? 'Matrix Green' : 'Dark Mode';
+  }
+  themeToggle.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'matrix' : 'dark');
+  });
+
+  /* =====================================================
+     STAT CARDS — simulated live CPU / Memory
+  ===================================================== */
+  const cpuVal = document.getElementById('cpuVal');
+  const cpuBar = document.getElementById('cpuBar');
+  const memVal = document.getElementById('memVal');
+  const memBar = document.getElementById('memBar');
+
+  setInterval(() => {
+    const cpu = 24 + Math.random() * 42;
+    cpuVal.textContent = Math.round(cpu) + '%';
+    cpuBar.style.width = cpu + '%';
+
+    const mem = 58 + Math.random() * 26;
+    memVal.innerHTML = (mem * 0.08).toFixed(1) + '<span class="text-base text-muted"> GB</span>';
+    memBar.style.width = mem + '%';
+  }, 2600);
+
+  /* =====================================================
+     TERMINAL — typing effect + simulated commands
+  ===================================================== */
+  const termBody = document.getElementById('termBody');
+  const termCursor = document.getElementById('termCursor');
+  let busy = false;
+
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  // Type one line character-by-character, inserting above the idle prompt.
+  async function typeLine(text, opts = {}) {
+    const { prompt = false, cls = '', speed = 18 } = opts;
+    const div = document.createElement('div');
+    div.className = 'term-line ' + cls;
+    if (prompt) {
+      const p = document.createElement('span');
+      p.className = 'text-accent2';
+      p.textContent = 'user@mimo:~$ ';
+      div.appendChild(p);
+    }
+    const span = document.createElement('span');
+    div.appendChild(span);
+    termBody.insertBefore(div, termCursor);
+    termBody.scrollTop = termBody.scrollHeight;
+
+    await new Promise(resolve => {
+      let i = 0;
+      (function tick() {
+        if (i <= text.length) {
+          span.textContent = text.slice(0, i++);
+          setTimeout(tick, speed);
+        } else resolve();
+      })();
+    });
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  async function cmdCheckSystem() {
+    await typeLine('check-system --all', { prompt: true, speed: 24 });
+    await typeLine('✔ Initializing system scan…', { cls: 'text-muted', speed: 8 });
+    await sleep(120);
+    await typeLine('• CPU  : 4 cores @ 2.4 GHz   →  42% load',   { speed: 6 });
+    await typeLine('• MEM  : 6.2 GB / 8.0 GB    →  78%',         { speed: 6 });
+    await typeLine('• DISK : 128 GB / 256 GB    →  50%',         { speed: 6 });
+    await typeLine('• GPU  : Mali-G710 · integrated',             { speed: 6 });
+    await typeLine('• OS   : Android 13 · Termux 0.118',          { speed: 6 });
+    await typeLine('✔ Scan complete in 0.42s', { cls: 'text-accent2', speed: 8 });
+  }
+
+  async function cmdBuild() {
+    await typeLine('npm run build', { prompt: true, speed: 24 });
+    await typeLine('▸ Compiling TypeScript…',        { cls: 'text-muted', speed: 8 }); await sleep(160);
+    await typeLine('▸ Bundling Tailwind + JS…',      { cls: 'text-muted', speed: 8 }); await sleep(160);
+    await typeLine('▸ Optimizing images…',           { cls: 'text-muted', speed: 8 }); await sleep(160);
+    await typeLine('▸ Generating service worker…',   { cls: 'text-muted', speed: 8 }); await sleep(200);
+    await typeLine('✔ Build successful in 1.24s', { cls: 'text-accent2', speed: 8 });
+    await typeLine('  dist/index.html   12.4 KB', { speed: 6 });
+    await typeLine('  dist/app.js        8.1 KB',  { speed: 6 });
+  }
+
+  async function cmdClear() {
+    await typeLine('clear', { prompt: true, speed: 22 });
+    termBody.innerHTML = '';
+    termBody.appendChild(termCursor);
+    await sleep(150);
+    await typeLine('✔ Terminal cleared', { cls: 'text-muted', speed: 10 });
+  }
+
+  const COMMANDS = { check: cmdCheckSystem, build: cmdBuild, clear: cmdClear };
+
+  document.querySelectorAll('[data-cmd]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      try { await COMMANDS[btn.dataset.cmd](); }
+      finally { busy = false; }
+    });
+  });
+
+  /* =====================================================
+     TASK LIST — add / toggle / delete
+  ===================================================== */
+  let tasks = [
+    { id: 1, text: 'ทดสอบปุ่มสลับธีม (Dark / Matrix)', done: false },
+    { id: 2, text: 'ตรวจสอบ Typing Effect ใน Terminal', done: true },
+    { id: 3, text: 'Responsive บนมือถือแนวตั้ง',        done: false },
+    { id: 4, text: 'เพิ่มงานใหม่ผ่านช่อง Add',           done: false },
+  ];
+  let nextId = 5;
+
+  const taskList = document.getElementById('taskList');
+  const taskInput = document.getElementById('taskInput');
+  const taskCount = document.getElementById('taskCount');
+
+  function renderTasks() {
+    taskList.innerHTML = '';
+    tasks.forEach(t => {
+      const row = document.createElement('div');
+      row.className = 'task-row flex items-center gap-3 px-3 py-2 rounded-lg border border-transparent ' + (t.done ? 'task-done' : '');
+      row.dataset.id = t.id;
+
+      const check = document.createElement('button');
+      check.className = 'task-check text-xs font-bold';
+      check.innerHTML = t.done ? '✓' : '';
+      check.setAttribute('aria-label', 'toggle');
+      check.addEventListener('click', () => toggleTask(t.id));
+
+      const text = document.createElement('span');
+      text.className = 'task-text flex-1 text-sm';
+      text.textContent = t.text;
+
+      const del = document.createElement('button');
+      del.className = 'text-muted hover:text-red-400 transition-colors px-1 text-sm';
+      del.textContent = '✕';
+      del.setAttribute('aria-label', 'delete');
+      del.addEventListener('click', () => deleteTask(t.id));
+
+      row.append(check, text, del);
+      taskList.appendChild(row);
+    });
+    const done = tasks.filter(t => t.done).length;
+    taskCount.textContent = `${done}/${tasks.length} done`;
+  }
+
+  function toggleTask(id) {
+    const t = tasks.find(x => x.id === id);
+    if (t) t.done = !t.done;
+    renderTasks();
+  }
+  function deleteTask(id) {
+    tasks = tasks.filter(x => x.id !== id);
+    renderTasks();
+  }
+  function addTask(text) {
+    if (!text.trim()) return;
+    tasks.unshift({ id: nextId++, text: text.trim(), done: false });
+    renderTasks();
+  }
+
+  document.getElementById('addTaskBtn').addEventListener('click', () => {
+    addTask(taskInput.value);
+    taskInput.value = '';
+    taskInput.focus();
+  });
+  taskInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      addTask(taskInput.value);
+      taskInput.value = '';
+    }
+  });
+
+  renderTasks();
+</script>
+</body>
+</html>
