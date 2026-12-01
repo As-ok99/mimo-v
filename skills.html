@@ -77,31 +77,201 @@
 </style>
 </head>
 <body class="min-h-screen antialiased">
-<div class="app max-w-2xl mx-auto px-6 py-12">
+<div class="app max-w-3xl mx-auto px-6 py-12">
   <a href="index.html" class="btn-ghost mb-6 rounded-xl px-6 py-3 text-center text-sm font-medium">← กลับสู่ Gallery</a>
-  <div class="text-center">
-    <h1 class="text-3xl font-bold mb-2">Skill Catalog</h1>
-    <p class="text-muted text-lg">Built-in skill categories for MiMoCode</p>
-    <div class="mt-6 grid grid-cols-2 gap-4">
-      <div class="p-4 bg-black/30 rounded-xl">
-        <h3 class="font-bold text-accent">arXiv</h3>
-        <p class="text-muted text-sm">Academic paper search and citation</p>
-      </div>
-      <div class="p-4 bg-black/30 rounded-xl">
-        <h3 class="font-bold text-accent">Data Analytics</h3>
-        <p class="text-muted text-sm">Quantitative business analysis</p>
-      </div>
-      <div class="p-4 bg-black/30 rounded-xl">
-        <h3 class="font-bold text-accent">Deep Research</h3>
-        <p class="text-muted text-sm">Multi-source investigation</p>
-      </div>
-      <div class="p-4 bg-black/30 rounded-xl">
-        <h3 class="font-bold text-accent">PDF Official</h3>
-        <p class="text-muted text-sm">PDF production and transformation</p>
-      </div>
-    </div>
+
+  <div class="prose max-w-none text-left text-neutral-300">
+    <h1 class="text-3xl font-bold mb-2">MiMoCode Skill Catalog</h1>
+    <p class="text-muted text-lg">Built-in skill categories available in MiMoCode v0.1.18</p>
+
+    <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Arxiv -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-sm mb-4">
+          📖
+        </div>
+        <h3 class="font-bold text-lg mb-1">Arxiv</h3>
+        <p class="text-muted text-sm line-clamp-2">Search academic papers on arXiv, generate BibTeX citations, download PDFs, and track paper impact.</p>
+      </a>
+
+      <!-- Data Analytics -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white text-sm mb-4">
+          📊
+        </div>
+        <h3 class="font-bold text-lg mb-1">Data Analytics</h3>
+        <p class="text-muted text-sm line-clamp-2">Quantitative product/business analysis: data quality checks, metric diagnostics, KPI design, dashboards, and evidence-backed recommendations.</p>
+      </a>
+
+      <!-- Deep Research -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-sm mb-4">
+          🔍
+        </div>
+        <h3 class="font-bold text-lg mb-1">Deep Research</h3>
+        <p class="text-muted text-sm line-clamp-2">Autonomous research using parallel sub-agents: experiments, topic surveys, quantitative analysis, benchmark comparison, root-cause investigation, ablation studies, paper reproduction, and paper writing with citation audit.</p>
+      </a>
+
+      <!-- PDF Official -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white text-sm mb-4">
+          📄
+        </div>
+        <h3 class="font-bold text-lg mb-1">PDF Official</h3>
+        <p class="text-muted text-sm line-clamp-2">Produce, open, transform, fill, or read PDF files: extract text/tables, combine/crop/rotate pages, fill AcroForm fields, encrypt/lock, run OCR, and render to PNG/JPEG.</p>
+      </a>
+
+      <!-- Playwright -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-white text-sm mb-4">
+          🎮
+        </div>
+        <h3 class="font-bold text-lg mb-1">Playwright</h3>
+        <p class="text-muted text-sm line-clamp-2">Automate real browser from terminal: navigation, form filling, snapshots, screenshots, data extraction, and UI-flow debugging via playwright-cli.</p>
+      </a>
+
+      <!-- PPTX Official -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500 to-fuchsia-600 flex items-center justify-center text-white text-sm mb-4">
+          📈
+        </div>
+        <h3 class="font-bold text-lg mb-1">PPTX Official</h3>
+        <p class="text-muted text-sm line-clamp-2">Produce, open, transform, or read PowerPoint files: author slide decks, extract text/layout structure, fill templates, convert to PDF/images, and inspect slides/master/notes.</p>
+      </a>
+
+      <!-- Research Paper Writing -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-rose-600 flex items-center justify-center text-white text-sm mb-4">
+          ✍️
+        </div>
+        <h3 class="font-bold text-lg mb-1">Research Paper Writing</h3>
+        <p class="text-muted text-sm line-clamp-2">Write, rewrite, and polish academic papers (ML/CV/NML style): Abstract, Introduction, Related Work, Method, Experiments, Conclusion; LaTeX formatting; compile to PDF.</p>
+      </a>
+
+      <!-- Modern Python Toolchain -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-lime-500 to-lime-600 flex items-center justify-center text-white text-sm mb-4">
+          🐍
+        </div>
+        <h3 class="font-bold text-lg mb-1">Modern Python Toolchain</h3>
+        <p class="text-muted text-sm line-clamp-2">Python project setup with uv, ruff, and pyright: initialize new projects, configure environment, linting/formatting, and fast package management.</p>
+      </a>
+
+      <!-- XLSX Official -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white text-sm mb-4">
+          📋
+        </div>
+        <h3 class="font-bold text-lg mb-1">XLSX Official</h3>
+        <p class="text-muted text-sm line-clamp-2">Spreadsheet toolkit: produce/change/clean .xlsx, .xlsm, .csv files; compute totals as formulas, sanity-check, render as PDF, and export sheets to CSV.</p>
+      </a>
+
+      <!-- Docx Official -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white text-sm mb-4">
+          📝
+        </div>
+        <h3 class="font-bold text-lg mb-1">DocX Official</h3>
+        <p class="text-muted text-sm line-clamp-2">Produce/opened/transformed Microsoft Word .docx: reports, letters, contracts; extract text/structure; fill templates; convert to PDF/images.</p>
+      </a>
+
+      <!-- PPTX Official (duplicate removal, keeping one) -->
+      
+      <!-- Skill Creator -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-yellow-600 flex items-center justify-center text-white text-sm mb-4">
+          🛠️
+        </div>
+        <h3 class="font-bold text-lg mb-1">Skill Creator</h3>
+        <p class="text-muted text-sm line-clamp-2">Interactive guide for creating, reviewing, and improving agent skills (SKILL.md folders): build new skills, review/existing skills, fix skills, and validate skill folders.</p>
+      </a>
+
+      <!-- Sales -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-sm mb-4">
+          💼
+        </div>
+        <h3 class="font-bold text-lg mb-1">Sales</h3>
+        <p class="text-muted text-sm line-clamp-2">Use when Sales is explicitly invoked: customer meeting preparation, call follow-up, account prioritization, deal strategy, business cases, competitive briefs, forecasts, and customer evidence.</p>
+      </a>
+
+      <!-- Mate -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-sm mb-4">
+          🧸
+        </div>
+        <h3 class="font-bold text-lg mb-1">Mate</h3>
+        <p class="text-muted text-sm line-clamp-2">Create custom desktop pet characters with spritesheet and manifest: generate WebP spritesheet + manifest.json for MiMo Desktop's Mate system.</p>
+      </a>
+
+      <!-- HTML-to-Video Pipeline -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center text-white text-sm mb-4">
+          🎥
+        </div>
+        <h3 class="font-bold text-lg mb-1">HTML-to-Video Pipeline</h3>
+        <p class="text-muted text-sm line-clamp-2">Reliable HTML-to-MP4 rendering via headless browser recording (Playwright/Puppeteer) + ffmpeg: ordering, gotchas, and verification steps for deterministic video output.</p>
+      </a>
+
+      <!-- Compose-Next -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center text-white text-sm mb-4">
+          ✨
+        </div>
+        <h3 class="font-bold text-lg mb-1">Compose-Next</h3>
+        <p class="text-muted text-sm line-clamp-2">Use for multi-step feature work, bug fixes, or refactors: feature document with design + tasks + delivery evidence, and independent review before merge.</p>
+      </a>
+
+      <!-- Arxiv (already have, skip) -->
+      
+      <!-- Loop -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-white text-sm mb-4">
+          🔄
+        </div>
+        <h3 class="font-bold text-lg mb-1">Loop</h3>
+        <p class="text-muted text-sm line-clamp-2">Schedule a prompt to fire on a fixed cadence (recurring loop): run X every N minutes/hours/days, loop with keepalive, and session-only jobs.</p>
+      </a>
+
+      <!-- Memory Search -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-violet-600 flex items-center justify-center text-white text-sm mb-4">
+          💾
+        </div>
+        <h3 class="font-bold text-lg mb-1">Memory Search</h3>
+        <p class="text-muted text-sm line-clamp-2">Query raw trajectory SQLite database: find repeated errors, group tool calls by pattern, verify executed commands, and locate specific past decisions.</p>
+      </a>
+
+      <!-- Global Memory -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white text-sm mb-4">
+          🌐
+        </div>
+        <h3 class="font-bold text-lg mb-1">Global Memory</h3>
+        <p class="text-muted text-sm line-clamp-2">User-level preferences and cross-project feedback that persist across all projects: auto-injected under "# Global memory" header when present.</p>
+      </a>
+
+      <!-- Mimocode Docs -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-sm mb-4">
+          📖
+        </div>
+        <h3 class="font-bold text-lg mb-1">MiMoCode Docs</h3>
+        <p class="text-muted text-sm line-clamp-2">Use whenever user asks about MiMoCode itself: features, TUI/CLI commands, keybindings, terminal compatibility, agent modes (build/plan), configuration, file locations, providers, models, and authentication.</p>
+      </a>
+
+      <!-- Super-Research -->
+      <a href="#" class="group card p-6 flex flex-col items-start transition-all duration-300 hover:transform hover:-translate-y-2 border-b-2 border-accent2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-sm mb-4">
+          📚
+        </div>
+        <h3 class="font-bold text-lg mb-1">Super-Research</h3>
+        <p class="text-muted text-sm line-clamp-2">Autonomous research skill: experiment loops, topic surveys, quantitative analysis, benchmark comparison, root-cause investigation, ablation studies, paper reproduction, and paper writing with citation audit.</p>
+      </a>
+    </section>
   </div>
 </div>
+
 <script>
   const html = document.documentElement;
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
