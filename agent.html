@@ -79,20 +79,70 @@
 <body class="min-h-screen antialiased">
 <div class="app max-w-2xl mx-auto px-6 py-12">
   <a href="index.html" class="btn-ghost mb-6 rounded-xl px-6 py-3 text-center text-sm font-medium">← กลับสู่ Gallery</a>
-  <div class="text-center">
-    <h1 class="text-3xl font-bold mb-2">Agent System</h1>
-    <p class="text-muted text-lg">MiMoCode Agent Management</p>
-    <div class="mt-6 p-6 bg-black/30 rounded-xl">
-      <h2 class="text-xl font-bold mb-4">Agents</h2>
-      <ul class="space-y-3 text-left">
-        <li class="text-muted">No agents configured yet</li>
-        <li class="text-muted">Use `mimo agent` command to manage</li>
-      </ul>
-    </div>
+
+  <div class="prose max-w-none text-left text-neutral-300">
+    <h1 class="text-3xl font-bold mb-2">MiMoCode Agent System</h1>
+    <p class="text-muted text-lg">จัดการและควบคุม Agents ใน MiMoCode</p>
+
+    <section class="mt-8">
+      <h2 class="text-2xl font-bold mb-4">🤖 What are Agents?</h2>
+      <p class="text-muted text-base mb-6">
+        ใน MiMoCode <span class="font-semibold">Agents</span> คือโมดูลอัตโนมัติที่ช่วยให้คุณทำงานซ้ำซ้อน เบิร์จโปรเจกต์ หรืออัตโนมัติงานทั่วไปได้ โดยตรงจาก CLI หรือ UI
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 bg-black/30 rounded-xl">
+          <h3 class="font-bold text-accent mb-2">📋 Agent Types</h3>
+          <ul class="space-y-2 text-sm">
+            <li class="text-muted">🔧 <strong>Task Runner</strong> — รันคำสั่งอัตโนมัติ (git, build, test)</li>
+            <li class="text-muted">📊 <strong>Monitor</strong> — ติดตามสถานะ CPU, Memory, Model</li>
+            <li class="text-muted">📝 <strong>Reporter</strong> — สร้างรายงานสรุปผลการทำงาน</li>
+            <li class="text-muted">🤖 <strong>LLM Orchestrator</strong> — จัดการการสนทนากับ AI Model</li>
+          </ul>
+        </div>
+        <div class="p-4 bg-black/30 rounded-xl">
+          <h3 class="font-bold text-accent mb-2">⚡ Quick Commands</h3>
+          <ul class="space-y-2 text-sm">
+            <li class="text-muted">`mimo agent list` — แสดงรายการ agents ที่มี</li>
+            <li class="text-muted">`mimo agent run &lt;name&gt;` — รัน agent ตัวใดตัวหนึ่ง</li>
+            <li class="text-muted">`mimo agent add` — เพิ่ม Agent ใหม่</li>
+            <li class="text-muted">`mimo agent remove` — ลบ Agent</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-2xl font-bold mb-4">🛠️ ตัวอย่าง Agent Configuration</h2>
+      <p class="text-muted text-base mb-6">
+        ไฟล์ configuration สำหรับ Agents เก็บที่ <code class="mono">~/.mimocode/agents/</code>
+      </p>
+      <div>
+        <pre class="mono text-xs p-4 bg-black/50 rounded-xl overflow-x-auto">
+{
+  "name": "daily-report",
+  "type": "report",
+  "schedule": "0 9 * * *",
+  "model": "sensenova/sensenova-v6.8",
+  "prompt": "สร้างรายงานสรุปวันนี้ประกอบด้วย:\n1. สถิติการใช้งาน\n2. โมเดลที่ใช้งานบ่อยที่สุด\n3. ข้อผิดพลาดที่สำคัญ"
+}
+</pre>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-2xl font-bold mb-4">🚀 เริ่มใช้งาน</h2>
+      <ol class="list-decimal list-inside space-y-3 text-base">
+        <li class="text-muted">รัน <code class="mono text-accent">mimo agent list</code> เพื่อดู agents ที่ติดตั้งไว้</li>
+        <li class="text-muted">สร้าง Agent ใหม่ด้วย <code class="moni text-accent">mimo agent add</code> และกำหนดชื่อ/โมเดล/Prompt ของตัวเอง</li>
+        <li class="text-muted">รัน agent ได้ทันทีด้วย <code class="mono text-accent">mimo agent run &lt;ชื่อ-agent&gt;</code></li>
+        <li class="text-muted">ตั้งค่าให้รันอัตโนมัติตามเวลา (cron schedule) ได้ที่ <code class="mono">~/.mimocode/config.json</code></li>
+      </ol>
+    </section>
   </div>
 </div>
+
 <script>
-  // Simple theme toggle for this page
   const html = document.documentElement;
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   html.setAttribute('data-theme', prefersDark ? 'matrix' : 'dark');
