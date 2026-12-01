@@ -4,6 +4,8 @@ Single-file demo — หน้า "AI Code & Termux Dashboard" (`index.html`) �
 
 **🔗 Live Demo:** https://as-ok99.github.io/mimo-v/
 
+![MiMoCode UI/UX Lab — Screenshot](Screenshot_mimo001.jpg)
+
 ---
 
 ## 1) ติดตั้งแบบ one-liner (Termux / aarch64)
