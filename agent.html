@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MiMoCode Agent System — Manage and configure MiMoCode agents">
+<title>Agent · MiMoCode UI/UX Lab</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root, [data-theme="dark"] {
+    --bg:          #0F172A;
+    --bg-deep:     #0B1120;
+    --card:        #1E293B;
+    --card-hover:  #24324A;
+    --border:      #334155;
+    --text:        #E2E8F0;
+    --muted:       #94A3B8;
+    --accent:      #F59E0B;
+    --accent2:     #10B981;
+    --term-bg:     #0B1220;
+    --glow:        rgba(245, 158, 11, .22);
+    --glow2:       rgba(16, 185, 129, .22);
+  }
+  [data-theme="matrix"] {
+    --bg:          #050A05;
+    --bg-deep:     #030603;
+    --card:        #081408;
+    --card-hover:  #0C200C;
+    --border:      #14532D;
+    --text:        #D1FAE5;
+    --muted:       #4ADE80;
+    --accent:      #00FF41;
+    --accent2:     #22C55E;
+    --term-bg:     #020503;
+    --glow:        rgba(0, 255, 65, .20);
+    --glow2:       rgba(34, 197, 94, .20);
+  }
+  * { font-family: 'Prompt', sans-serif; }
+  body { background: var(--bg); color: var(--text); transition: background .5s ease, color .5s ease; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(1100px 560px at 85% -10%, var(--glow), transparent 60%),
+      radial-gradient(900px 520px at -5% 110%, var(--glow2), transparent 55%);
+    transition: background .5s ease; }
+  .app { position: relative; z-index: 1; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .4s ease; }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 32px -12px var(--glow), 0 4px 12px rgba(0,0,0,.4); }
+  .text-accent  { color: var(--accent); }
+  .text-accent2 { color: var(--accent2); }
+  .text-muted   { color: var(--muted); }
+  .btn-accent { background: var(--accent); color: #0B1120; font-weight: 600; transition: all .2s ease; }
+  .btn-accent:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 20px -4px var(--glow); }
+  .btn-accent:active { transform: translateY(0) scale(.97); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); transition: all .2s ease; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 16px -6px var(--glow); }
+  .btn-ghost:active { transform: scale(.97); }
+  .term-box { background: var(--term-bg); border: 1px solid var(--border); }
+  .term-line { white-space: pre-wrap; word-break: break-word; }
+  .term-cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .bar-track { background: var(--border); border-radius: 9999px; }
+  .bar-fill { background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 9999px; transition: width .3s ease; }
+  .pill { border: 1px solid var(--border); }
+  .glow-text { text-shadow: 0 0 24px var(--glow); }
+  .pulse-dot { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fadeUp .45s ease both; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body class="min-h-screen antialiased">
+<div class="app max-w-2xl mx-auto px-6 py-12">
+  <a href="index.html" class="btn-ghost mb-6 rounded-xl px-6 py-3 text-center text-sm font-medium">← กลับสู่ Gallery</a>
+  <div class="text-center">
+    <h1 class="text-3xl font-bold mb-2">Agent System</h1>
+    <p class="text-muted text-lg">MiMoCode Agent Management</p>
+    <div class="mt-6 p-6 bg-black/30 rounded-xl">
+      <h2 class="text-xl font-bold mb-4">Agents</h2>
+      <ul class="space-y-3 text-left">
+        <li class="text-muted">No agents configured yet</li>
+        <li class="text-muted">Use `mimo agent` command to manage</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+  // Simple theme toggle for this page
+  const html = document.documentElement;
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  html.setAttribute('data-theme', prefersDark ? 'matrix' : 'dark');
+</script>
+</body>
+</html>
