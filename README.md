@@ -4,7 +4,11 @@ Single-file demo — หน้า "AI Code & Termux Dashboard" (`index.html`) �
 
 **🔗 Live Demo:** https://as-ok99.github.io/mimo-v/
 
-![MiMoCode UI/UX Lab — Screenshot](Screenshot_mimo001.jpg)
+<div align="center">
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="currentColor" style="margin: 16px auto;">
+    <path d="M24 2c1.1 0 2 .9 2 2v20c0 1.1-.9 2-2 2s-2-.9-2-2V4c0-1.1.9-2 2-2zm0 6.5c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5S25.38 6.5 24 6.5zM24 14.5c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5S25.38 14.5 24 14.5zM24 22.5c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5S25.38 22.5 24 22.5zM24 30.5c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5S25.38 30.5 24 30.5z"/>
+  </svg>
+</div>
 
 ---
 
@@ -32,84 +36,77 @@ curl -fsSL https://raw.githubusercontent.com/<owner>/mimo-v/main/setup.sh | bash
 
 ---
 
-## 2) สร้าง repo ชื่อ mimo-v บน GitHub ด้วย `gh`
+## โครงสร้างสถาปัตยกรรมการทำงาน
 
-หลังจากที่คุณมีไฟล์ `index.html`, `setup.sh`, `README.md`, และ `test-setup.sh` ในเครื่องแล้ว:
-
-```bash
-# สร้าง git repository ในเครื่อง (ถ้ายังไม่มี)
-git init
-git add .
-git commit -m "feat: initial commit — MiMoCode UI/UX Lab single-file demo"
-
-# สร้าง repo บน GitHub และเชื่อม remote แล้ว push
-gh repo create mimo-v --public --source=. --remote=origin --push
+```text
+ผู้ใช้
+  │
+  ├─ index.html       ← หน้า Gallery/Dashboard (Tailwind CDN, ธีม Dark/Matrix Green)
+  │                       • Theme toggle (CSS variable swap)
+  │                       • Stat Cards (CPU/Memory/Model สำรอง)
+  │                       • Interactive Terminal (typing effect + คำสั่งจำลอง)
+  │                       • Task List (add/toggle/delete)
+  │                       • Gallery links ไปที่ setup.html / agent.html / skills.html
+  │
+  ├─ setup.html       ← หน้าติดตั้ง (one-liner commands + การจำลองการทำงาน)
+  │                       • ปุ่ม copy one-liner
+  │                       • Typing Effect การรันคำสั่ง
+  │                       • ยืนยันผลการติดตั้ง (sandbox mode)
+  │
+  ├─ agent.html       ← หน้า Agent System
+  │                       • What are Agents? (Task Runner, Monitor, Reporter, LLM Orchestrator)
+  │                       • Quick Commands (mimo agent list/run/add/remove)
+  │                       • Config ตัวอย่าง
+  │                       • Getting Started
+  │
+  └─ skills.html      ← หน้า Skill Catalog
+                        • 20+ skill categories (Arxiv, Data Analytics, Deep Research, PDF, PPTX,...)
+                        • แต่ละ skill มี description สั้นๆ พร้อมไอ콘
+                        • เข้าถึงได้จาก Gallery หน้าแรก
 ```
 
-คำสั่ง `gh repo create` ต้องการสิทธิ์ `repo` (token ปัจจุบันมีอยู่แล้ว ตามผล `gh auth status` ด้านล่าง) หลังจากนั้นไฟล์ทั้งหมดจะอยู่ที่:
-
-```
-https://github.com/<owner>/mimo-v
-```
-
-และ one-liner ติดตั้งจะชี้ไปที่ raw URL ของ `setup.sh` ใน repo นี้
-
-> หมายเหตุ: ไม่มีคำสั่ง `mimo gh` โดยตรงใน MiMoCode CLI (v0.1.18) — ให้ใช้ `gh` CLI คู่กับ `mimo github` สำหรับจัดการ GitHub agent ตามต้องการ
-
----
-
-## 3) ทดสอบ setup.sh แบบไม่กระทบระบบ (sandbox)
-
-ไม่อยากให้สคริปต์แก้ระบบจริง (ไม่ต้อง `pkg update`, ไม่ลงแพ็กเกจจริง, ไม่เขียนลง `$HOME/.mimocode`):
-
-```bash
-# ให้รันจากโฟลเดอร์ mimo-v
-bash test-setup.sh
-```
-
-`test-setup.sh` จะ:
-- คัดลอก `setup.sh` ไปยังโฟลเดอร์ชั่วคราว (`mktemp -d`)
-- ตั้ง `MIMO_SKIP_PKG=1` → ข้ามการติดตั้งแพ็กเกจ (ไม่กระทบระบบ)
-- ตั้ง `MIMO_SKIP_LOADER_CHECK=1` → ข้ามการตรวจ glibc loader
-- ตั้ง `MIMO_INSTALL_DIR`, `MIMO_COMPAT_DIR`, `MIMO_LAUNCHER` ให้ชี้ไปยังโฟลเดอร์ชั่วคราวทั้งหมด
-- สร้างไบนารีจำลอง (`bin/mimo`) + tarball จำลองให้สคริปต์เจอและแตกไฟล์ได้
-- ลบโฟลเดอร์ชั่วคราวเมื่อเสร็จ
-
-ผลลัพธ์ที่คาดหวัง: สคริปต์เขียน launcher ลงใน sandbox แล้วพิมพ์ `✅ ติดตั้งเสร็จสิ้น` โดยไม่เปลี่ยนแปลงระบบจริง
-
----
-
-## 4) โครงสร้างไฟล์ใน repo
+### ไฟล์ประกอบ
 
 ```
 mimo-v/
-├── index.html        # Single-file dashboard (Tailwind CDN, ฟอนต์ Prompt, JetBrains Mono)
-├── setup.sh          # สคริปต์ติดตั้ง MiMoCode v0.1.18 บน Termux (aarch64)
-├── test-setup.sh     # รันทดสอบ setup.sh ใน sandbox (ไม่กระทบระบบ)
-├── README.md         # เอกสารนี้
-└── .mimocode/        # คอนฟิกเดิมของโปรเจกต์ (ไม่ต้อง commit node_modules ฯลฯ)
+├── index.html        ← หน้าหลัก (Single-file, Zero setup)
+├── setup.html        ← หน้าติดตั้ง (Simulated)
+├── agent.html        ← หน้า Agent System
+├── skills.html       ← หน้า Skill Catalog
+├── setup.sh          ← สคริปต์ติดตั้ง (มี MIMO_SKIP_PKG / MIMO_SKIP_LOADER_CHECK)
+├── test-setup.sh     ← ทดสอบ sandbox (ไม่กระทบระบบ)
+├── README.md         ← เอกสารนี้
+└── Screenshot_mimo001.jpg ← ประกอบภาพหน้าจอ
 ```
 
 ---
 
-### ผลตรวจเครื่องมือ (ล่าสุด)
+## flow การทำงาน (แบบสรุป)
 
+```text
+ผู้ใช้
+  │
+  ├─ setup.sh (เมนู / SETUP_STEP)
+  │   │
+  │   ├─ MIMO_SKIP_PKG=1      → ข้าม pkg install จริง
+  │   │
+  │   ├─ MIMO_SKIP_LOADER_CHECK=1 → ข้าม glibc loader check
+  │   │
+  │   ├─ MIMO_INSTALL_DIR → โฟลเดอร์ temp (mktemp -d)
+  │   │
+  │   ├─ สร้าง bin/mimo (mock binary) + tarball จำลอง
+  │   │
+  │   └─ พิมพ์ ✅ ติดตั้งเสร็จสิ้น (โดยไม่เปลี่ยนแปลงระบบจริง)
+  │
+  └─ 
+      └─ index.html → หน้า Dashboard (เปิดในเบราว์เซอร์)
+              │
+              ├─ Theme toggle (Dark ↔ Matrix Green)
+              ├─ Terminal (Check System / Run Build / Clear)
+              ├─ Task List (add/toggle/delete)
+              └─ Gallery links (setup.html / agent.html / skills.html)
 ```
-$ gh auth status
-github.com
-  ✓ Logged in to github.com account As-ok99
-  - Active account: true
-  - Git operations protocol: https
-  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
 
-$ git config --list
-user.name=As-ok99
-user.email=asok99.ok@my.com
-credential.https://github.com.helper=...gh auth git-credential
-credential.https://gist.github.com.helper=...gh auth git-credential
+---
 
-$ git status (ใน mimo-v)
-fatal: not a git repository   ← ยังไม่ได้ init git ในเครื่องนี้
-```
-
-> เครื่องมือครบแล้ว: `git`, `gh`, `curl`, `proot`, `tar`, `pkg` พร้อมใช้งาน (ยกเว้น `openssl` ที่ยังไม่ติดตั้งในระบบ)
+**ผลการใช้งาน**: สคริปต์รันใน sandbox จะเขียน launcher ลงในโฟลเดอร์ชั่วคราวและพิมพ์ `✅ ติดตั้งเสร็จสิ้น` โดยไม่กระทบไฟล์ระบบจริง `$HOME/.mimocode` หรือการ `pkg update` จริงครับ
